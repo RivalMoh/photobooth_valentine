@@ -3,27 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Camera</title>
+  <title>Valentine Camera 💕</title>
 
   <!-- Favicon -->
   <link rel="icon" href="Assets/fish-photobooth/favicon.png" type="image/x-icon" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Castoro&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="StyleSheets/camera.css" />
 </head>
 <body>
-  <div class="logo">
-    <img src="Assets/fish-photobooth/logo-new.png" alt="Logo">
+
+  <!-- Frame Selection -->
+  <div class="frame-selection">
+    <h2>💝 Choose Your Frame 💝</h2>
+    <div class="frame-options">
+      <div class="frame-option selected" data-frame="Assets/fish-photobooth/camerapage/Frame/frame1.png">
+        <img src="Assets/fish-photobooth/camerapage/Frame/frame1.png" alt="Frame 1" />
+      </div>
+      <div class="frame-option" data-frame="Assets/fish-photobooth/camerapage/Frame/frame2.png">
+        <img src="Assets/fish-photobooth/camerapage/Frame/frame2.png" alt="Frame 2" />
+      </div>
+      <div class="frame-option" data-frame="Assets/fish-photobooth/camerapage/Frame/frame3.png">
+        <img src="Assets/fish-photobooth/camerapage/Frame/frame3.png" alt="Frame 3" />
+      </div>
+    </div>
   </div>
+
   <div class="photobooth-container" id="booth">
     <div class="bubble-container"></div>
     <div class="countdown-timer">3</div>
     <canvas id="finalCanvas" width="1176" height="1470"></canvas>
     <video id="liveVideo" autoplay playsinline muted></video>
-    <img class="frame-overlay" src="Assets/fish-photobooth/camerapage/frame.png" alt="frame overlay" />
+    <img class="frame-overlay" id="frameOverlay" src="Assets/fish-photobooth/camerapage/Frame/frame1.png" alt="frame overlay" />
   </div>
 
   <div class="controls">
-    <button id="takePhoto">Capture</button>
-    <button id="readyButton" disabled style="display: none;">Ready</button>
+    <button id="takePhoto">💖 Capture</button>
+    <button id="readyButton" disabled style="display: none;">💌 Done! Add Stickers</button>
   </div>
 
   <script src="Javascripts/camera.js"></script>

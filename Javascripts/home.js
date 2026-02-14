@@ -1,194 +1,211 @@
-// constants
+// ===== VALENTINE THEME — home.js =====
+
+// constants (keeping original assets for animation)
 const BUBBLE_FRAMES = [
   'Assets/fish-photobooth/homepage/animated-bubbles-home/bubble-1.png',
   'Assets/fish-photobooth/homepage/animated-bubbles-home/bubble-2.png',
   'Assets/fish-photobooth/homepage/animated-bubbles-home/bubble-3.png',
 ];
 
-const PHOTOBOOTH_FRAMES = Array.from({ length: 16 }, (_, i) =>
-  `Assets/fish-photobooth/homepage/animated-photobooth-mock/${i + 1}.jpg`
-);
+const PHOTOBOOTH_FRAMES = ['Assets/fish-photobooth/homepage/animated-photobooth-mock/1.jpg'];
 
 const PHOTOBOOTH_FRAME_INTERVAL = 200;
 
 // dom references
 const selectButton = document.getElementById('select-button');
-const bubbleEl = document.querySelector('.bubbles-mock');
+const heartsMockEl = document.querySelector('.hearts-mock');
 const photoboothEl = document.querySelector('.photobooth-mock');
 const cameraBtn = document.getElementById('menu-camera-button');
 const uploadBtn = document.getElementById('menu-upload-button');
-const logoEl = document.querySelector('.logo');
 
 
-// bubble animation
-let bubbleAnimating = false;
-let currentBubbleFrame = 0;
-let bubbleAnimationFrameId = null;
+// ===== FLOATING HEARTS BACKGROUND =====
+const HEART_EMOJIS = ['💕', '❤️', '💗', '💖', '💘', '💝', '♥', '🩷', '🤍', '🩵'];
 
-function animateBubbles() {
-  if (!bubbleAnimating || !bubbleEl) return;
+function createFloatingHearts() {
+  const container = document.querySelector('.floating-hearts');
+  if (!container) return;
 
-  bubbleEl.style.backgroundImage = `url('${BUBBLE_FRAMES[currentBubbleFrame]}')`;
-  currentBubbleFrame = (currentBubbleFrame + 1) % BUBBLE_FRAMES.length;
-
-  bubbleAnimationFrameId = setTimeout(() => {
-    requestAnimationFrame(animateBubbles);
-  }, 200);
-}
-
-function startBubbleAnimation() {
-  if (!bubbleAnimating) {
-    bubbleAnimating = true;
-    animateBubbles();
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement('span');
+    heart.className = 'floating-heart';
+    heart.textContent = HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = (12 + Math.random() * 24) + 'px';
+    heart.style.animationDuration = (8 + Math.random() * 15) + 's';
+    heart.style.animationDelay = (Math.random() * 10) + 's';
+    heart.style.opacity = 0.3 + Math.random() * 0.5;
+    container.appendChild(heart);
   }
 }
 
-function stopBubbleAnimation() {
-  bubbleAnimating = false;
-  clearTimeout(bubbleAnimationFrameId);
-}
+createFloatingHearts();
 
 
-// fish animations
-const fishes = [
-  { el: document.querySelector('.fish-mock-1'), rotation: 7.52, dir: -1 },
-  { el: document.querySelector('.fish-mock-2'), rotation: 7.52, dir: 1 },
-  { el: document.querySelector('.fish-mock-3'), rotation: 7.52, dir: -1 },
-];
+// ===== HEARTS MOCK ANIMATION =====
+let heartsMockAnimating = false;
+let currentHeartFrame = 0;
+let heartAnimationFrameId = null;
 
-let fishAnimating = false;
-let fishTimeouts = [];
+function animateHeartsMock() {
+  if (!heartsMockEl || BUBBLE_FRAMES.length === 0) return;
+  if (heartsMockAnimating) return;
+  heartsMockAnimating = true;
 
-function animateFish(index) {
-  if (!fishAnimating) return;
-  const fish = fishes[index];
-  if (!fish.el) return;
-
-  fish.el.style.transform = `rotate(${fish.rotation * fish.dir}deg)`;
-  fish.dir *= -1;
-
-  fishTimeouts[index] = setTimeout(() => {
-    requestAnimationFrame(() => animateFish(index));
-  }, 200);
-}
-
-function startFishAnimation() {
-  if (fishAnimating) return;
-  fishAnimating = true;
-  fishes.forEach((_, i) => animateFish(i));
-}
-
-function stopFishAnimation() {
-  fishAnimating = false;
-  fishTimeouts.forEach(clearTimeout);
-  fishes.forEach(f => {
-    if (f.el) f.el.style.transform = 'rotate(0deg)';
-  });
-}
-
-
-// photostrip animation
-const photostrip = {
-  el: document.querySelector('.photostrip-mock'),
-  rotation: 16.52,
-  current: 0,
-};
-
-let photostripTimeout = null;
-
-function animatePhotostrip() {
-  if (!fishAnimating || !photostrip.el) return;
-
-  photostrip.el.style.transform = `rotate(${photostrip.current}deg)`;
-  photostrip.current = photostrip.current === photostrip.rotation ? 0 : photostrip.rotation;
-
-  photostripTimeout = setTimeout(() => {
-    requestAnimationFrame(animatePhotostrip);
-  }, 300);
-}
-
-function startPhotostripAnimation() {
-  if (fishAnimating) animatePhotostrip();
-}
-
-function stopPhotostripAnimation() {
-  clearTimeout(photostripTimeout);
-  if (photostrip.el) photostrip.el.style.transform = 'rotate(0deg)';
-}
-
-
-// main photobooth frame animation
-const loadedFrames = PHOTOBOOTH_FRAMES.map(src => {
-  const img = new Image();
-  img.src = src;
-  return img;
-});
-
-let currentFrame = 0;
-let direction = 1;
-let lastFrameTime = 0;
-
-function animatePhotobooth(timestamp) {
-  if (!photoboothEl) return;
-
-  if (timestamp - lastFrameTime >= PHOTOBOOTH_FRAME_INTERVAL) {
-    const frame = loadedFrames[currentFrame];
-    if (frame.complete) {
-      photoboothEl.style.backgroundImage = `url('${frame.src}')`;
-      photoboothEl.style.transition = 'opacity 0.15s';
-      photoboothEl.style.opacity = 1;
-
-      currentFrame += direction;
-      if (currentFrame === 0 || currentFrame === loadedFrames.length - 1) {
-        direction *= -1;
-      }
-      lastFrameTime = timestamp;
-    }
+  function frame() {
+    heartsMockEl.style.backgroundImage = `url('${BUBBLE_FRAMES[currentHeartFrame]}')`;
+    currentHeartFrame = (currentHeartFrame + 1) % BUBBLE_FRAMES.length;
+    heartAnimationFrameId = setTimeout(() => requestAnimationFrame(frame), PHOTOBOOTH_FRAME_INTERVAL);
   }
-  requestAnimationFrame(animatePhotobooth);
+  frame();
 }
 
-requestAnimationFrame(animatePhotobooth);
+// if elements exist, start animation
+if (heartsMockEl) animateHeartsMock();
 
-// button interactions + adding safe navigation
-function addSafeNavigation(button, url, id) {
-  if (!button) return;
-
-  button.addEventListener('click', e => {
-    if (typeof gtag === 'function') {
-      gtag('event', 'button_click', {
-        button_id: id || button.id || 'no-id',
-        button_text: button.innerText || 'no-text',
-      });
-      console.log('GA event sent:', id || button.id);
-    }
-
-    e.preventDefault();
-    setTimeout(() => (window.location.href = url), 100);
-  });
+// photobooth mock
+if (photoboothEl && PHOTOBOOTH_FRAMES.length > 0) {
+  photoboothEl.style.backgroundImage = `url('${PHOTOBOOTH_FRAMES[0]}')`;
+  photoboothEl.style.backgroundSize = 'cover';
+  photoboothEl.style.backgroundPosition = 'center';
 }
 
-// animation for select button
+
+// ===== NAVIGATION =====
 if (selectButton) {
-  ['mouseenter', 'mousedown'].forEach(evt =>
-    selectButton.addEventListener(evt, () => {
-      startBubbleAnimation();
-      startFishAnimation();
-      startPhotostripAnimation();
-    })
-  );
-
-  ['mouseleave', 'mouseup'].forEach(evt =>
-    selectButton.addEventListener(evt, () => {
-      stopBubbleAnimation();
-      stopFishAnimation();
-      stopPhotostripAnimation();
-    })
-  );
+  selectButton.addEventListener('click', () => {
+    window.location.href = 'menu.html';
+  });
 }
 
-// add more safe nav
-addSafeNavigation(selectButton, 'menu.html');
-addSafeNavigation(cameraBtn, 'camera.html');
-addSafeNavigation(uploadBtn, 'upload.html');
-addSafeNavigation(logoEl, 'index.html', 'logo');
+if (cameraBtn) {
+  cameraBtn.addEventListener('click', () => {
+    window.location.href = 'camera.html';
+  });
+}
+
+if (uploadBtn) {
+  uploadBtn.addEventListener('click', () => {
+    window.location.href = 'upload.html';
+  });
+}
+
+
+// ===== PHOTO CAROUSEL =====
+(function initCarousel() {
+  const track = document.getElementById('carouselTrack');
+  const prevBtn = document.getElementById('carouselPrev');
+  const nextBtn = document.getElementById('carouselNext');
+  const dotsContainer = document.getElementById('carouselDots');
+
+  if (!track || !prevBtn || !nextBtn) return;
+
+  const slides = track.querySelectorAll('.carousel-slide');
+  if (slides.length === 0) return;
+
+  let currentIndex = 0;
+  let slidesPerView = getSlidesPerView();
+  let autoPlayInterval = null;
+
+  function getSlidesPerView() {
+    if (window.innerWidth <= 768) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 3;
+  }
+
+  function getMaxIndex() {
+    return Math.max(0, slides.length - slidesPerView);
+  }
+
+  function updateCarousel() {
+    const slideWidth = track.parentElement.offsetWidth / slidesPerView;
+    const gap = 15;
+    const offset = currentIndex * (slideWidth + gap);
+    track.style.transform = `translateX(-${offset}px)`;
+    updateDots();
+  }
+
+  function createDots() {
+    if (!dotsContainer) return;
+    dotsContainer.innerHTML = '';
+    const maxIdx = getMaxIndex();
+    for (let i = 0; i <= maxIdx; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => {
+        currentIndex = i;
+        updateCarousel();
+      });
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function updateDots() {
+    if (!dotsContainer) return;
+    const dots = dotsContainer.querySelectorAll('.carousel-dot');
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+  }
+
+  prevBtn.addEventListener('click', () => {
+    currentIndex = Math.max(0, currentIndex - 1);
+    updateCarousel();
+    resetAutoPlay();
+  });
+
+  nextBtn.addEventListener('click', () => {
+    currentIndex = Math.min(getMaxIndex(), currentIndex + 1);
+    updateCarousel();
+    resetAutoPlay();
+  });
+
+  // auto play
+  function startAutoPlay() {
+    autoPlayInterval = setInterval(() => {
+      currentIndex++;
+      if (currentIndex > getMaxIndex()) currentIndex = 0;
+      updateCarousel();
+    }, 4000);
+  }
+
+  function resetAutoPlay() {
+    clearInterval(autoPlayInterval);
+    startAutoPlay();
+  }
+
+  // touch swipe for mobile
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  track.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  track.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].clientX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) {
+        currentIndex = Math.min(getMaxIndex(), currentIndex + 1);
+      } else {
+        currentIndex = Math.max(0, currentIndex - 1);
+      }
+      updateCarousel();
+      resetAutoPlay();
+    }
+  }, { passive: true });
+
+  // resize handler
+  window.addEventListener('resize', () => {
+    slidesPerView = getSlidesPerView();
+    if (currentIndex > getMaxIndex()) currentIndex = getMaxIndex();
+    createDots();
+    updateCarousel();
+  });
+
+  // init
+  createDots();
+  updateCarousel();
+  startAutoPlay();
+})();

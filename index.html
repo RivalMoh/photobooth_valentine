@@ -3,34 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nashallery's Booth</title>
+  <title>Valentine Booth 💕</title>
 
   <!-- Favicon -->
   <link rel="icon" href="Assets/fish-photobooth/favicon.png" type="image/x-icon" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Castoro&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="StyleSheets/home.css" />
 </head>
 <body>
-  <div class="logo">
-    <img src="Assets/fish-photobooth/logo-new.png" alt="Logo">
-  </div>
+  <!-- Floating Hearts Background -->
+  <div class="floating-hearts" aria-hidden="true"></div>
+
+  <!-- Valentine Intro Section -->
+  <section class="valentine-intro">
+    <div class="intro-text">
+      <h1 class="valentine-title">Happy Valentine's Day</h1>
+      <p class="valentine-subtitle">💕 for the most beautiful person in the world 💕</p>
+      <div class="valentine-divider">
+        <span>♥</span>
+        <span class="divider-line"></span>
+        <span>♥</span>
+      </div>
+      <p class="valentine-message">
+        muxixixixixi haloo Aiss, selamat hari valentine yaa aiss, aku tau beberapa hari ini mungkin agak berat buat aiss, 
+        tapi aku pengen kasi tau kalo aku selalu ada buat aiss dan aku berharap aiss suka dengan kejutan website ini yaa,
+         jangan lupa buat coba photobootnya yaa jugaa xixixixi, 
+        meskipun udah ganti hari sii yaa tapi gapapa muxizixizixziizx.
+
+        i love youu aiss💖💘😘 muxixiixixix
+      </p>
+    </div>
+    <div class="intro-photo">
+      <div class="photo-frame-valentine">
+        <img src="Assets/fish-photobooth/homepage/mainPhoto.jpg" alt="Valentine Photo" class="intro-image" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Carousel Section -->
+  <section class="photo-carousel-section">
+    <h2 class="carousel-title">💖 Gallery of Love 💖</h2>
+    <div class="carousel-wrapper">
+      <button class="carousel-arrow carousel-prev" id="carouselPrev" aria-label="Previous">❮</button>
+      <div class="carousel-track-container">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Add your carousel photos here -->
+          <div class="carousel-slide">
+            <img src="Assets/fish-photobooth/homepage/carousel/1.jpg" alt="Photo 1" />
+          </div>
+          <div class="carousel-slide">
+            <img src="Assets/fish-photobooth/homepage/carousel/2.jpg" alt="Photo 2" />
+          </div>
+          <div class="carousel-slide">
+            <img src="Assets/fish-photobooth/homepage/carousel/3.jpg" alt="Photo 3" />
+          </div>
+          <div class="carousel-slide">
+            <img src="Assets/fish-photobooth/homepage/carousel/4.jpg" alt="Photo 4" />
+          </div>
+          <div class="carousel-slide">
+            <img src="Assets/fish-photobooth/homepage/carousel/5.jpg" alt="Photo 5" />
+          </div>
+        </div>
+      </div>
+      <button class="carousel-arrow carousel-next" id="carouselNext" aria-label="Next">❯</button>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </section>
 
   <!-- Main Container -->
   <div class="home-container">
-    <div class="photobooth-container">
-      <div class="photobooth-mock"></div>
-      <div class="photostrip-mock"></div>
-      <div class="bubbles-mock"></div>
-      <div class="fish-mock-1"></div>
-      <div class="fish-mock-2"></div>
-      <div class="fish-mock-3"></div>
+    <div class="section-heading">
+      <h2>✨ Gasss Photobooth ✨</h2>
     </div>
 
     <div class="button-container">
-      <button id="select-button">Select</button>
+      <button id="select-button">💝 Let's Go!</button>
     </div>
   </div>
 
-  <!-- Main JS -->
   <script src="Javascripts/home.js"></script>
 </body>
 </html>
